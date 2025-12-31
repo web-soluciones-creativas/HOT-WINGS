@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Food - Menú Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- NAVEGACIÓN FIJA -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="ChatGPT Image 31 dic 2025, 15_52_32.png" alt="Fast Food">
+        </div>
+        <div class="nav-actions">
+            <button id="loginBtn" class="btn-login">Iniciar sesión</button>
+            <button id="cartBtn" class="btn-cart">
+                🛒 <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="menu">
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="grok-video-4cf84595-cc83-4064-a7ca-905fe28d686f.mp4" type="video/mp4">
+                <source src="" type="video/webm">
+                Tu navegador no soporta video.
+            </video>
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <h1 class="title">¡Bienvenido a Hot Wings!</h1>
+                <p class="subtitle">Alitas crujientes, salsas picantes y fast food irresistible 🔥</p>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section class="category">
+            <h2>Nuestro Menú 🔥</h2>
+            <div class="grid">
+                <!-- ALITAS -->
+                <div class="card" data-product="alitas">
+                    <div class="image-container">
+                        <img src="https://peopleenespanol.com/thmb/eIzHIpyKjpSqduLe9100o0Oty3Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/b8b86683-aa45-4419-9e1f-c785e7bdc35d-27285d3a0c7a4169aa927cc305ddf131.jpg"
+                            alt="Alitas">
+                        <div class="overlay">
+                            <h3>Alitas</h3>
+                            <p>Crujientes y jugosas</p>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <span class="price">Desde $90</span>
+                    </div>
+                </div>
+
+                <!-- HAMBURGUESA -->
+                <div class="card" data-product="hamburguesa">
+                    <div class="image-container">
+                        <img src="https://www.shutterstock.com/image-photo/delicious-gourmet-burger-sesame-seed-600nw-2591696177.jpg"
+                            alt="Hamburguesa">
+                        <div class="overlay">
+                            <h3>Hamburguesa</h3>
+                            <p>Carne 100% Angus</p>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <span class="price">Desde $110</span>
+                    </div>
+                </div>
+
+                <!-- HOT DOG -->
+                <div class="card" data-product="hotdog">
+                    <div class="image-container">
+                        <img src="https://thumbs.dreamstime.com/b/perro-caliente-americano-cl%C3%A1sico-con-mostaza-de-ketchup-y-lechuga-descansando-en-servilleta-cuadros-delicioso-hot-dog-sobre-393490239.jpg"
+                            alt="Hot Dog">
+                        <div class="overlay">
+                            <h3>Hot Dog</h3>
+                            <p>Clásico americano</p>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <span class="price">Desde $65</span>
+                    </div>
+                </div>
+
+                <!-- PAPAS -->
+                <div class="card" data-product="papas">
+                    <div class="image-container">
+                        <img src="https://www.elespectador.com/resizer/v2/RABUY2HYMJCYHMQAWI3MR6G2XY.jpg?auth=94a2246add0c3d012ba4192d82c29e02c0ae57c6e2b71b1cd464474616364b38&width=920&height=613&smart=true&quality=60"
+                            alt="Papas a la francesa">
+                        <div class="overlay">
+                            <h3>Papas a la francesa</h3>
+                            <p>Crujientes y doradas</p>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <span class="price">Desde $45</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DETALLE PRODUCTO -->
+    <div class="modal" id="productModal">
+        <div class="modal-content large">
+            <button class="btn-close" id="closeProductModal">✖</button>
+            <img id="modalImg" alt="Producto">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+
+            <div class="variants">
+                <h3>Elige tu variante</h3>
+                <div id="variantsContainer"></div>
+            </div>
+
+            <div class="quantity">
+                <label>Cantidad:</label>
+                <button id="decreaseQty">-</button>
+                <span id="qtyDisplay">1</span>
+                <button id="increaseQty">+</button>
+            </div>
+
+            <button class="btn-primary" id="addToCartBtn">Añadir al carrito</button>
+        </div>
+    </div>
+
+    <!-- MODAL CARRITO -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="btn-close" id="closeCartModal">✖</button>
+            <h2>Tu Pedido 🛒</h2>
+            <div id="cartItems"></div>
+            <div class="total">Total: $<span id="cartTotal">0</span></div>
+            <button class="btn-primary" id="checkoutBtn">Confirmar pedido</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
